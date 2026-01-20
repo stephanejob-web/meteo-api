@@ -1,16 +1,75 @@
-# React + Vite
+# Application Meteo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application web de météo en temps réel construite avec React et Material UI.
 
-Currently, two official plugins are available:
+## Apercu
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Cette application permet de consulter la météo actuelle basée sur votre géolocalisation ou en recherchant une ville française.
 
-## React Compiler
+## Technologies utilisees
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### React 19
+Framework JavaScript pour construire l'interface utilisateur avec une approche composants.
 
-## Expanding the ESLint configuration
+### Vite
+Outil de build moderne et rapide pour le développement React. Choisi pour :
+- Démarrage instantané du serveur de développement
+- Hot Module Replacement (HMR) ultra-rapide
+- Build de production optimisé
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Material UI (MUI) v7
+Bibliothèque de composants UI basée sur Material Design. Utilisée pour :
+- Design moderne et cohérent
+- Composants prêts à l'emploi (Cards, Alerts, TextField, etc.)
+- Système de thème et de styling intégré avec Emotion
+
+### React Query (TanStack Query)
+Gestion des états serveur et du cache. Avantages :
+- Cache automatique des requêtes API
+- Gestion simplifiée des états loading/error
+- Refetch intelligent des données
+
+## APIs utilisees
+
+- **Open-Meteo API** : Données météorologiques gratuites et sans clé API
+- **api-adresse.data.gouv.fr** : Recherche de villes et géocodage inverse (France)
+
+## Fonctionnalites
+
+- Géolocalisation automatique au démarrage
+- Recherche de villes françaises avec autocomplétion
+- Affichage des données météo actuelles :
+  - Température réelle et ressentie
+  - Humidité
+  - Vitesse du vent
+  - Précipitations
+
+## Installation
+
+```bash
+# Cloner le projet
+git clone <url-du-repo>
+
+# Installer les dépendances
+npm install
+
+# Lancer en développement
+npm run dev
+
+# Build de production
+npm run build
+```
+
+## Structure du projet
+
+```
+src/
+├── components/
+│   ├── WeatherCard.jsx    # Carte d'affichage météo
+│   ├── SearchCity.jsx     # Barre de recherche
+│   └── GeoLoading.jsx     # Loader géolocalisation
+├── services/
+│   └── api.js             # Appels API
+├── App.jsx                # Composant principal
+└── main.jsx               # Point d'entrée
+```
